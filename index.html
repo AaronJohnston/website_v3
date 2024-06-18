@@ -3,27 +3,34 @@
 
 <head>
     <title>Aaron Johnston</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
         rel="stylesheet">
     <style>
+        :root {
+            --h1-font-size: 1.8rem;
+            --h2-font-size: 1.2rem;
+        }
+
+        /* @media only screen and (max-width: 480px) {
+            :root {
+                --h1-font-size: 4rem;
+                --h2-font-size: 3rem;
+            }
+        } */
+
         html,
         body {
             margin: 0;
             padding: 0;
-        }
-
-        html {
-            /* background-color: #fdf5ec; */
             background-color: #fff;
-        }
-
-        body {
-            height: 100vh;
+            height: 100%;
             width: 100vw;
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
+            justify-content: center;
         }
 
         h1,
@@ -37,15 +44,15 @@
         }
 
         h1 {
-            font-size: 1.6rem;
-            line-height: 2.2rem;
+            font-size: var(--h1-font-size);
+            line-height: calc(var(--h1-font-size) * 1.2);
             font-weight: 700;
         }
 
         h2,
         li {
-            font-size: 1.1rem;
-            line-height: 1.4rem;
+            font-size: var(--h2-font-size);
+            line-height: calc(var(--h2-font-size) * 1.2);
             font-weight: 400;
         }
 
@@ -54,11 +61,14 @@
         }
 
         #info {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: left;
-            margin-left: 40px;
+            margin: 0 8vw;
+        }
+
+        #graphic {
+            height: 60px;
+            width: 100%;
+            margin-bottom: 40px;
+            overflow: hidden;
         }
 
         #photo {
@@ -108,24 +118,22 @@
             left: -1.4rem;
             top: -0.8rem;
         }
-
-        #graphic {
-            width: 60px;
-            margin: 40px;
-            overflow: hidden;
-        }
     </style>
 </head>
 
 <body>
-    <svg id="graphic" xmlns="http://www.w3.org/2000/svg">
-
-    </svg>
     <div id="info">
+        <svg id="graphic" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        </svg>
         <h1>Aaron Johnston</h1>
         <h2>Machine Learning Engineer</h2>
         <div class="divider"></div>
         <ul id="links">
+            <li>
+                <a href="mailto:aaron.johnston001@gmail.com">
+                    aaron.johnston001@gmail.com
+                </a>
+            </li>
             <li>
                 <a href="https://www.linkedin.com/in/aaron-johnston/">
                     LinkedIn
@@ -196,25 +204,26 @@
             }
 
             const margin = 4;
-            const x1 = margin + Math.floor(Math.random() * (rect.width / 2 - (margin * 2)));
-            const x2 = rect.width / 2 + margin + Math.floor(Math.random() * (rect.width / 2 - (margin * 2)));
-            const xs = [0, x1, x2, rect.width];
+            const y1 = margin + Math.floor(Math.random() * (rect.height / 2 - (margin * 2)));
+            const y2 = rect.height / 2 + margin + Math.floor(Math.random() * (rect.height / 2 - (margin * 2)));
+            const ys = [0, y1, y2, rect.height];
 
-            for (let xi = 0; xi < 3; xi++) {
-                const x = xs[xi];
-                const width = xs[xi + 1] - x;
+            for (let yi = 0; yi < 3; yi++) {
+                const y = ys[yi];
+                const height = ys[yi + 1] - y;
 
-                const a = 0.1 + Math.random() * 0.2;
-                const hb = 1 + Math.random() * 12;
-                const gb = 1 + Math.random() * 6;
+                const a = 0.2 + Math.random() * 0.2;
+                const hb = 2 + Math.random() * 6;
+                const gb = 2 + Math.random() * 2;
+                const d = 0 + Math.random() * 0.5;
 
-                let y = 0;
+                let x = 0;
                 let i = 0;
-                while (y < rect.height) {
-                    const height = (1 + Math.sin(a * i)) * hb;
-                    const gap = (1 + Math.cos(a * i)) * gb;
+                while (x < rect.width) {
+                    const width = (1 + Math.sin(a * i)) * hb;
+                    const gap = (1 + Math.cos(a * i + d)) * gb;
                     createRect(svg, x, y, width, height);
-                    y += height + gap;
+                    x += width + gap;
                     i += 1;
                 }
             }
