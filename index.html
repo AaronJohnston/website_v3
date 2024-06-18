@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Aaron Johnston</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background-color: #fdf5ec;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: row;
+        }
+
+        h1,
+        h2,
+        li {
+            font-family: "Courier Prime", monospace;
+            font-style: normal;
+            color: #0e3caf;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+            font-weight: 700;
+        }
+
+        h2,
+        li {
+            font-size: 1.1rem;
+            line-height: 1.4rem;
+            font-weight: 400;
+        }
+
+        .location {
+            font-style: italic;
+        }
+
+        #info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: left;
+        }
+
+        #info img {
+            margin-top: 2rem;
+            width: 250px;
+            height: 250px;
+            border-radius: 5px;
+        }
+
+        .divider {
+            width: 100px;
+            border-bottom: 1px solid #A2907C;
+            margin: 2rem 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            position: relative;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0e3caf;
+        }
+
+        #bio {
+            padding-left: 1.2rem;
+        }
+
+        #bio svg {
+            position: absolute;
+            left: -1.4rem;
+            top: 0.8rem;
+        }
+
+        #graphic {
+            width: 60px;
+            margin: 40px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <svg id="graphic" xmlns="http://www.w3.org/2000/svg">
+
+    </svg>
+    <div id="info">
+        <h1>Aaron Johnston</h1>
+        <h2>Machine Learning Engineer</h2>
+        <div class="divider"></div>
+        <ul id="links">
+            <li>
+                <a href="https://www.linkedin.com/in/aaron-johnston/">
+                    LinkedIn
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/AaronJohnston">
+                    GitHub
+                </a>
+            </li>
+        </ul>
+        <div class="divider"></div>
+        <ul id="bio">
+            <li>
+                <a href="https://www.qualtrics.com/">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 -960 960 960" width="1.3rem"
+                        fill="#A2907C">
+                        <path
+                            d="M598.54-100.23Q477.46-143.69 405-247.77q-72.46-104.08-72.46-232.15 0-96.62 44.58-183.31Q421.69-749.92 501-806H321.46v-66h277.08v277.08h-66v-149.54q-63.46 45.69-98.73 114.81-35.27 69.11-35.27 148.96 0 100.77 54 184.27 54 83.5 146 125.27v70.92Z" />
+                    </svg>
+                    MLE <span class="location">at Qualtrics</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.cs.uw.edu/">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 -960 960 960" width="1.3rem"
+                        fill="#A2907C">
+                        <path
+                            d="M598.54-100.23Q477.46-143.69 405-247.77q-72.46-104.08-72.46-232.15 0-96.62 44.58-183.31Q421.69-749.92 501-806H321.46v-66h277.08v277.08h-66v-149.54q-63.46 45.69-98.73 114.81-35.27 69.11-35.27 148.96 0 100.77 54 184.27 54 83.5 146 125.27v70.92Z" />
+                    </svg>
+                    Lectured <span class="location">at University of Washington</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.cs.uw.edu/">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="1.3rem" viewBox="0 -960 960 960" width="1.3rem"
+                        fill="#A2907C">
+                        <path
+                            d="M598.54-100.23Q477.46-143.69 405-247.77q-72.46-104.08-72.46-232.15 0-96.62 44.58-183.31Q421.69-749.92 501-806H321.46v-66h277.08v277.08h-66v-149.54q-63.46 45.69-98.73 114.81-35.27 69.11-35.27 148.96 0 100.77 54 184.27 54 83.5 146 125.27v70.92Z" />
+                    </svg>
+                    Master's and Bachelor's in CS <span class="location">at University of Washington</span>
+                </a>
+            </li>
+            <li>
+                Born <span class="location">in Seattle</span>
+            </li>
+        </ul>
+        <img src="photo.png" />
+    </div>
+
+    <script type="module">
+        const svg = document.getElementById('graphic');
+        const rect = svg.getBoundingClientRect();
+
+        function createRect(svg, x, y, width, height) {
+            const newRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            newRect.setAttribute("x", x);
+            newRect.setAttribute("y", y);
+            newRect.setAttribute("width", width);
+            newRect.setAttribute("height", height);
+            newRect.setAttribute("fill", "#0e3caf");
+
+            svg.appendChild(newRect);
+        }
+
+        const margin = 4;
+        const x1 = margin + Math.floor(Math.random() * (rect.width / 2 - (margin * 2)));
+        const x2 = rect.width / 2 + margin + Math.floor(Math.random() * (rect.width / 2 - (margin * 2)));
+        const xs = [0, x1, x2, rect.width];
+
+        for (let xi = 0; xi < 3; xi++) {
+            const x = xs[xi];
+            const width = xs[xi + 1] - x;
+
+            const ha = 0.1 + Math.random() * 0.2;
+            const hb = 1 + Math.random() * 12;
+            const ga = 0.2 + Math.random() * 0.1;
+            const gb = 1 + Math.random() * 6;
+
+            let y = 0;
+            let i = 0;
+            while (y < rect.height) {
+                const height = (1 + Math.sin(ha * i)) * hb;
+                const gap = (1 + Math.sin(ga * i)) * gb;
+                createRect(svg, x, y, width, height);
+                y += height + gap;
+                i += 1;
+            }
+        }
+
+    </script>
+</body>
+
+</html>
