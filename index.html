@@ -204,16 +204,15 @@
                 const x = xs[xi];
                 const width = xs[xi + 1] - x;
 
-                const ha = 0.1 + Math.random() * 0.2;
+                const a = 0.1 + Math.random() * 0.2;
                 const hb = 1 + Math.random() * 12;
-                const ga = 0.2 + Math.random() * 0.1;
                 const gb = 1 + Math.random() * 6;
 
                 let y = 0;
                 let i = 0;
                 while (y < rect.height) {
-                    const height = (1 + Math.sin(ha * i)) * hb;
-                    const gap = (1 + Math.sin(ga * i)) * gb;
+                    const height = (1 + Math.sin(a * i)) * hb;
+                    const gap = (1 + Math.cos(a * i)) * gb;
                     createRect(svg, x, y, width, height);
                     y += height + gap;
                     i += 1;
