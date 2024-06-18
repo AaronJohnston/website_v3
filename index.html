@@ -10,8 +10,9 @@
         rel="stylesheet">
     <style>
         :root {
-            --h1-font-size: 1.8rem;
-            --h2-font-size: 1.2rem;
+            --h1-font-size: 1.6rem;
+            --h2-font-size: 1.1rem;
+            --gap: 1.5rem;
         }
 
         /* @media only screen and (max-width: 480px) {
@@ -26,11 +27,15 @@
             margin: 0;
             padding: 0;
             background-color: #fff;
-            height: 100%;
-            width: 100vw;
+            min-height: 100%;
+            min-width: 100vw;
             display: flex;
             flex-direction: column;
             justify-content: center;
+        }
+
+        body {
+            overflow-y: auto;
         }
 
         h1,
@@ -61,18 +66,18 @@
         }
 
         #info {
-            margin: 0 8vw;
+            margin: var(--gap) 8vw;
         }
 
         #graphic {
             height: 60px;
             width: 100%;
-            margin-bottom: 40px;
+            margin-bottom: var(--gap);
             overflow: hidden;
         }
 
         #photo {
-            margin-top: 2rem;
+            margin-top: var(--gap);
             width: 180px;
             height: 180px;
             /* border-radius: 5px; */
@@ -91,7 +96,7 @@
         .divider {
             width: 100px;
             border-bottom: 1px solid #0e3caf;
-            margin: 2rem 0;
+            margin: var(--gap) 0;
         }
 
         ul {
